@@ -716,7 +716,23 @@ ul {
   background: var(--gray-100);
   border: 1px solid var(--gray-200);
   border-radius: var(--radius-sm);
-  cursor: default;
+  position: relative;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.source-work:hover,
+.source-work:focus-within {
+  background: var(--white);
+  border-color: var(--accent);
+}
+
+/* ボックス全体をリンクのクリック領域にする */
+.source-work a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
 }
 
 .source-work span {
