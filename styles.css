@@ -1326,7 +1326,7 @@ ul {
 
 .novel-feature-vols {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 8px;
 }
 
@@ -1359,6 +1359,7 @@ ul {
 .novel-feature-vol--3 { --vol: #f08a8c; }
 .novel-feature-vol--4 { --vol: #66dcd3; }
 .novel-feature-vol--5 { --vol: #bda4f5; }
+.novel-feature-vol--6 { --vol: #f2a96b; }
 
 .novel-feature--compact {
   padding: 32px 36px;
@@ -1391,6 +1392,10 @@ ul {
 @media (max-width: 640px) {
   .novel-section {
     padding-bottom: 80px;
+  }
+
+  .novel-feature-vols {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .novel-feature-link {
