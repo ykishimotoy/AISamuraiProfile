@@ -101,6 +101,27 @@
       readingNote: '第1〜4巻を読んでから本作を読むことを強くおすすめします。',
       shortNote: '第1〜4巻の読了後がおすすめ',
       caution: '本作には、うつ病・自殺念慮・自殺未遂に関する描写が含まれます。'
+    },
+    {
+      number: 6,
+      title: 'シンバイ教授と反実仮想 〜消えた恋の行方〜',
+      shortTitle: '消えた恋の行方',
+      theme: '反実仮想',
+      tagline: '「恋愛は、追試ができない」 あの恋が、もし消えてしまったとしたら。',
+      episodes: 81,
+      url: 'https://kakuyomu.jp/works/11054822668789027572',
+      color: '#f2a96b',
+      motif: 'branch',
+      synopsis: [
+        '恋を病気だと結論した天才は、治療薬を自分に打った。恋はきれいに消え、舞は実験ノートに残された一行で、初めて自分の恋を知る。',
+        '第5巻のある夜から分岐する、もう一つの人生。消えた恋の行方と、その先で生まれたもう一つの恋の記録。'
+      ],
+      tags: ['IF（もしも）', '失恋と回復', '女性同士の恋愛と結婚'],
+      scienceQ: '選ばなかった人生を観測できるか',
+      humanQ: '追試のできない恋を、人はどう引き受けるのか',
+      readingNote: '第5巻から分岐するIF（もしも）の物語です。第1〜5巻を読んでから本作を読むことを強くおすすめします。',
+      shortNote: '第5巻から分岐するIF・第1〜5巻の読了後がおすすめ',
+      caution: '本作には、女性同士の恋愛と結婚の描写、およびうつ状態・自殺念慮・病気と手術に関する描写が含まれます。'
     }
   ];
 
@@ -213,6 +234,22 @@
       [[60, 270, 180], [84, 290, 132], [104, 310, 92], [122, 330, 56]].forEach(function (l, i) {
         s += '<line x1="' + l[0] + '" y1="' + l[1] + '" x2="' + (l[0] + l[2]) + '" y2="' + l[1] + '" stroke-opacity="' + (0.5 - i * 0.1) + '"/>';
       });
+      return s;
+    },
+    // 第6巻：一点から分かれる二つの道（観測された人生と、選ばなかった人生）
+    branch: function (id) {
+      let s = '<circle cx="150" cy="236" r="130" fill="url(#' + id + ')" stroke="none"/>';
+      [300, 322, 344, 366].forEach(function (y, i) {
+        s += '<line x1="48" y1="' + y + '" x2="252" y2="' + y + '" stroke-opacity="' + (0.34 - i * 0.07).toFixed(2) + '"/>';
+      });
+      s += '<line x1="150" y1="372" x2="150" y2="236" stroke-width="1.8"/>' +
+        '<path d="M150 236 C150 176 92 156 84 72" stroke-width="1.8"/>' +
+        '<path d="M150 236 C150 176 208 156 216 72" stroke-opacity=".6" stroke-dasharray="3 7"/>' +
+        '<circle cx="150" cy="236" r="12" stroke-opacity=".45"/>' +
+        '<circle cx="150" cy="236" r="5" fill="#fff" stroke="none"/>' +
+        '<circle cx="84" cy="72" r="6" fill="currentColor" stroke="none"/>' +
+        '<circle cx="84" cy="72" r="15" stroke-opacity=".4"/>' +
+        '<circle cx="216" cy="72" r="6" stroke-opacity=".7" stroke-dasharray="2 4"/>';
       return s;
     }
   };

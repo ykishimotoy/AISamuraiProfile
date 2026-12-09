@@ -355,10 +355,10 @@ ul { list-style: none; }
 .hero-status span { padding: 7px 20px; }
 .hero-status span + span { border-left: 1px solid var(--line-strong); }
 
-/* ---- Hero: 5つの巻別リンク ---- */
+/* ---- Hero: 巻別リンク（PCは3列） ---- */
 .vol-links {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 14px;
   text-align: left;
 }
@@ -904,7 +904,7 @@ ul { list-style: none; }
 
 .read-cards {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
   text-align: left;
 }
@@ -1013,21 +1013,17 @@ ul { list-style: none; }
    Responsive
    ============================================ */
 @media (max-width: 1023px) {
-  .vol-links { grid-template-columns: repeat(6, 1fr); }
-  .vol-links li { grid-column: span 2; }
-  .vol-links li:nth-child(-n+2) { grid-column: span 3; }
+  .vol-links { grid-template-columns: repeat(2, 1fr); }
   .vol-link { min-height: 0; }
 
   .characters { grid-template-columns: repeat(6, 1fr); gap: 16px; }
   .characters li { grid-column: span 2; }
   .characters li:nth-child(-n+2) { grid-column: span 3; }
 
-  .read-cards { grid-template-columns: repeat(6, 1fr); }
-  .read-cards li { grid-column: span 2; }
-  .read-cards li:nth-child(-n+2) { grid-column: span 3; }
-  .read-cards li:nth-child(-n+2) .read-card { flex-direction: row; gap: 14px; }
-  .read-cards li:nth-child(-n+2) .cover { flex: 0 0 42%; align-self: flex-start; }
-  .read-cards li:nth-child(-n+2) .read-card-body { padding-top: 6px; }
+  .read-cards { grid-template-columns: repeat(2, 1fr); }
+  .read-card { flex-direction: row; gap: 14px; }
+  .read-card .cover { flex: 0 0 42%; align-self: flex-start; }
+  .read-card-body { padding-top: 6px; }
 
   .author { grid-template-columns: 1fr; gap: 48px; }
   .story { gap: 44px; grid-template-columns: 220px minmax(0, 1fr); }
@@ -1076,7 +1072,12 @@ ul { list-style: none; }
   .lead { margin: -16px 0 44px; }
 
   .hero { padding: 96px 0 64px; }
-  .hero-copy { white-space: normal; }
+  /* 「科学は、／どこまで人を救えるか。」の2行に固定。2行目（11文字）が必ず1行に収まる文字サイズにする */
+  .hero-copy { font-size: min(2.1rem, calc((100vw - 40px) / 12.2)); }
+  /* 折り返す行は長さをそろえ、1〜2文字だけの行を残さない */
+  .hero-sub, .hero-intro, .read-lead { text-wrap: balance; word-break: auto-phrase; }
+  .hero-sub span { display: inline-block; }
+  .pull { font-size: min(1.35rem, calc((100vw - 40px) / 13.4)); }
   .hero-decor { top: 240px; }
   .hero-name { margin-top: 40px; letter-spacing: 0.22em; text-indent: 0.22em; }
   .hero-status { margin: 24px 0 36px; font-size: 12px; letter-spacing: 0.1em; }
@@ -1084,7 +1085,6 @@ ul { list-style: none; }
 
   /* スマホ：1列の行リンク。書名を省略せず、タップ領域を広く */
   .vol-links { grid-template-columns: 1fr; gap: 10px; }
-  .vol-links li, .vol-links li:nth-child(-n+2) { grid-column: auto; }
   .vol-link {
     padding: 16px 18px;
     border-top-width: 1px;
@@ -1120,13 +1120,11 @@ ul { list-style: none; }
 
   /* スマホ：横長の読書カードを1列で */
   .read-cards { grid-template-columns: 1fr; gap: 12px; }
-  .read-cards li, .read-cards li:nth-child(-n+2) { grid-column: auto; }
-  .read-card, .read-cards li:nth-child(-n+2) .read-card { flex-direction: row; gap: 16px; }
-  .read-card .cover,
-  .read-cards li:nth-child(-n+2) .cover { flex: 0 0 104px; align-self: flex-start; }
+  .read-card { flex-direction: row; gap: 16px; }
+  .read-card .cover { flex: 0 0 104px; align-self: flex-start; }
   .read-card .cover-theme { font-size: 0.85rem; letter-spacing: 0.2em; }
   .read-card .cover-vol { font-size: 9px; }
-  .read-card-body, .read-cards li:nth-child(-n+2) .read-card-body { padding: 4px 4px 4px 0; }
+  .read-card-body { padding: 4px 4px 4px 0; }
   .read-card-go { padding-top: 12px; }
 }
 
