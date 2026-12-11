@@ -106,7 +106,7 @@
       number: 6,
       title: 'シンバイ教授と反実仮想 〜消えた恋の行方〜',
       shortTitle: '消えた恋の行方',
-      theme: '反実仮想',
+      theme: '分岐',
       tagline: '「恋愛は、追試ができない」 あの恋が、もし消えてしまったとしたら。',
       episodes: 81,
       url: 'https://kakuyomu.jp/works/11054822668789027572',
